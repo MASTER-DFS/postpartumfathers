@@ -1,0 +1,40 @@
+{
+ "id": "/es/",
+ "name": "Postpartum Fathers",
+ "short_name": "Fathers",
+ "lang": "es",
+ "description": "Guías cortas y gratuitas para papás nuevos, con líneas de ayuda.",
+ "start_url": "/es/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#f7f9fb",
+ "theme_color": "#1f3a4d",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/logo-512.png?v=2",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Ayuda ahora",
+   "url": "/es/crisis.html"
+  },
+  {
+   "name": "Guías",
+   "url": "/es/guides.html"
+  }
+ ]
+}
