@@ -303,3 +303,14 @@ p a[href^="tel:"],p a[href^="sms:"],li a[href^="tel:"],li a[href^="sms:"],a.more
 .trust li{padding-left:30px;position:relative}
 .trust li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--sage);font-weight:800}
 @media (max-width:820px){.hero-art.home-art{display:none}}
+
+/* "what to say" lines with a Copy button: styled on every page that uses them */
+.say{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.say .line{margin:0;font-size:1.05rem;line-height:1.55}
+.say .note{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+.say .copy{margin-top:14px;background:transparent;color:var(--accent-dark);border:1.5px solid var(--accent-dark);
+border-radius:999px;padding:9px 18px;font:600 .95rem/1 var(--sans);cursor:pointer;min-height:40px}
+.say .copy:hover{background:var(--accent-dark);color:var(--accent-ink)}
+.say .copy[data-done=yes]{background:var(--sage);border-color:var(--sage);color:#fff}
+/* "More guides like this": keep the bullet beside the first line when a title wraps */
+.prose .more-list a{vertical-align:top}
