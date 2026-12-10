@@ -97,4 +97,18 @@
     if (hits.length) window.location.href = hits[0].x.it.u;
   });
   box.hidden = false;
+
+  // Words sent from the search box in the Menu arrive as guides.html#q=words.
+  // The part after # never leaves the phone; it is read here and searched like typing.
+  function fromMenu() {
+    var m = location.hash.match(/^#q=(.*)$/), q;
+    if (!m) return;
+    try { q = decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (err) { return; }
+    input.value = q; run();
+    var nav = document.getElementById('nav'), btn = document.querySelector('.menu-btn');
+    if (nav && nav.classList.contains('open')) { nav.classList.remove('open'); if (btn) btn.setAttribute('aria-expanded', 'false'); }
+    box.scrollIntoView({ block: 'start' });
+  }
+  fromMenu();
+  window.addEventListener('hashchange', fromMenu);
 })();
