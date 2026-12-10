@@ -314,3 +314,17 @@ border-radius:999px;padding:9px 18px;font:600 .95rem/1 var(--sans);cursor:pointe
 .say .copy[data-done=yes]{background:var(--sage);border-color:var(--sage);color:#fff}
 /* "More guides like this": keep the bullet beside the first line when a title wraps */
 .prose .more-list a{vertical-align:top}
+/* Menu search box and topic button on guides (tools/nav_topic.py, 2026-12-10) */
+.nav-search{display:none}
+.nav-search-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1120px){
+  .nav-search{display:flex;gap:8px;margin:8px 0 10px}
+  .nav-search input{flex:1;min-width:0;min-height:50px;padding:10px 14px;font:inherit;font-size:1.05rem;color:#0a1016;background:#fff;border:0;border-radius:12px}
+  .nav-search button{min-height:50px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:#1f3a4d;font:inherit;font-weight:700;cursor:pointer}
+}
+@media (max-width:1120px) and (prefers-color-scheme:dark){.nav-search input{background:#1c2731;color:#f4f0ea;border:1px solid #3a4a57}}
+.topic-chip{display:flex;width:fit-content;align-items:center;gap:6px;min-height:44px;padding:8px 16px;margin:0 0 14px;border-radius:999px;background:var(--bg-alt);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.25}
+.topic-chip span{font-size:1.3em;line-height:1;color:var(--accent-dark)}
+.topic-chip:hover{background:var(--line)}
+.site-search{scroll-margin-top:96px}
+@media print{.topic-chip,.nav-search{display:none!important}}
