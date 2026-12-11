@@ -329,9 +329,8 @@ border-radius:999px;padding:9px 18px;font:600 .95rem/1 var(--sans);cursor:pointe
 .site-search{scroll-margin-top:96px}
 @media print{.topic-chip,.nav-search{display:none!important}}
 
-/* Home, desktop only: the short film sits right under "How are you feeling", video on the right (where it was before the 12-06 home rework). Phones keep the page order as written. */
-@media (min-width:821px){
-main:has(> .video-section){display:flex;flex-direction:column}
-main > .hero,main > .feel{order:-2}
-main > .video-section{order:-1}
-}
+/* Home, computers only: a small script moves the short film into the top box in place of the logo picture, so it shows without scrolling. Phones keep it lower down. */
+.home-art.has-video{display:block;background:none;padding:0;aspect-ratio:auto;border-radius:0}
+.home-art.has-video img{display:none}
+.home-art.has-video .site-video{margin:0;width:100%;max-width:none}
+.home-art.has-video .source{margin-top:10px}

@@ -81,6 +81,7 @@
 </div>
 </div></section>
 <script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.querySelector(".site-video");if(v){v.autoplay=false;v.pause();}}</script>
+<script>(function(){var mq=matchMedia("(min-width:821px)"),rm=matchMedia("(prefers-reduced-motion: reduce)"),art=document.querySelector(".home-art"),blk=document.querySelector(".video-block"),v=document.querySelector(".site-video"),src=blk&&blk.querySelector(".source");if(!art||!blk||!v||!src||!mq.addEventListener)return;function place(){var up=mq.matches;if(up){art.appendChild(v);art.appendChild(src)}else{blk.appendChild(v);blk.appendChild(src)}art.classList.toggle("has-video",up);blk.closest(".video-section").hidden=up;if(!rm.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}}place();mq.addEventListener("change",place)})();</script>
 
 <section class="alt"><div class="wrap">
 <span class="eyebrow">Sobre este sitio</span>
