@@ -11,3 +11,11 @@ if ('serviceWorker' in navigator) {
     }).catch(function () {});
   });
 }
+
+/* Keyboard: the Escape key closes the Menu and puts the cursor back on the Menu button. */
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var nav = document.getElementById('nav'), btn = document.querySelector('.menu-btn');
+  if (!nav || !btn || !nav.classList.contains('open')) return;
+  nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus();
+});

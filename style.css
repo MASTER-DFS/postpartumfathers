@@ -178,6 +178,7 @@ html{scroll-behavior:smooth}
 /* Option C 2026-10-31: navy header, blue buttons, gold crisis banner */
 .crisis-bar{background:var(--gold);color:var(--gold-ink);font-weight:500;font-size:.95rem}
 .crisis-bar a{color:var(--gold-ink)}
+.crisis-bar :focus-visible{outline-color:var(--gold-ink)}
 .site-header{background:var(--header-bg);backdrop-filter:none;border-bottom-color:var(--header-bg)}
 .site-header .brand,.site-header .nav a,.site-header .menu-btn{color:var(--header-ink)}
 .site-header .menu-btn{border-color:rgba(255,255,255,.35)}
@@ -334,3 +335,8 @@ border-radius:999px;padding:9px 18px;font:600 .95rem/1 var(--sans);cursor:pointe
 .home-art.has-video img{display:none}
 .home-art.has-video .site-video{margin:0;width:100%;max-width:none}
 .home-art.has-video .source{margin-top:10px}
+
+/* Accessibility 2026-12-27: text only screen readers hear; long email addresses and words wrap instead of running off narrow screens */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a[href^="mailto:"]{overflow-wrap:anywhere}
+.help-card{overflow-wrap:break-word;min-width:0}.help-card>*{min-width:0}
