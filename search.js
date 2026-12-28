@@ -4,7 +4,7 @@
 (function () {
   var D = window.PF_SEARCH, box = document.querySelector('.site-search');
   if (!D || !box) return;
-  var input = box.querySelector('input'), out = box.querySelector('.search-out'), form = box.querySelector('form');
+  var input = box.querySelector('input'), out = box.querySelector('.search-out'), status = box.querySelector('.search-status'), form = box.querySelector('form');
 
   function norm(s) {
     return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -100,26 +100,31 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function html(s) { var d = el('div'); d.innerHTML = s; return d; }
 
+  // Screen readers hear only this short line (the count, or the crisis line), not the whole list.
+  function say(s) { if (status) status.textContent = s; }
+
   var hits = [];
   function run() {
     var qn = norm(input.value);
-    out.innerHTML = ''; hits = [];
-    if (qn.length < 2) return;
+    out.innerHTML = ''; hits = []; var urgent = '';
+    if (qn.length < 2) { say(''); return; }
     var all = qn.split(' '), toks = all.filter(function (t) { return !STOP[t]; });
     if (!toks.length) toks = all;
-    if (new RegExp(D.crisisWords).test(qn)) out.appendChild(html(D.crisis));
+    if (new RegExp(D.crisisWords).test(qn)) { var c = html(D.crisis); out.appendChild(c); urgent = c.textContent.trim() + ' '; }
     var ranked = items.map(function (x, i) { return { x: x, s: score(x, qn, toks, i) }; })
       .filter(function (r) { return r.s > 0; }).sort(function (a, b) { return b.s - a.s; });
     var top = ranked.length ? ranked[0].s : 0;
     hits = ranked.filter(function (r) { return r.s >= Math.max(0.95, top * 0.4); }).slice(0, 6);
-    if (!hits.length) { out.appendChild(html(D.fallback)); return; }
+    if (!hits.length) { out.appendChild(html(D.fallback)); say(urgent + (D.none || '')); return; }
     var list = el('ul', 'search-hits');
     hits.forEach(function (r) {
       var li = el('li'), a = el('a', 'search-hit');
       a.href = r.x.it.u; a.appendChild(el('strong', '', r.x.it.t)); a.appendChild(el('span', '', r.x.it.h));
       li.appendChild(a); list.appendChild(li);
     });
-    out.appendChild(el('p', 'search-count', hits.length === 1 ? D.one : D.many.replace('N', hits.length)));
+    var count = hits.length === 1 ? D.one : D.many.replace('N', hits.length);
+    out.appendChild(el('p', 'search-count', count));
+    say(urgent + count);
     out.appendChild(list);
     out.appendChild(html(D.more));
   }
